@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            margin: auto;
+            background-color: antiquewhite;
+            text-align: center;
+            font-family:"battambong", "RobotoRegular";
+            height: 600px;
+            width: 500px;
+            padding: 20px 20px;
+        }
+        p{
+            font-size: 50px;
+        }
+        input,#result {
+            background-color: burlywood;
+            text-align: center;
+            padding: 10px;
+            height: 50px;
+            font-size: 50px;
+            border-radius: 10px;
+        }
+        .btn {
+            background-color: chocolate;
+            width: 80px;
+            height: 80px;
+            font-size: 50px;
+            border-radius: 15px;
+        }
+        input{
+            width: 250px;
+            
+        }
+        #result{
+            width: 150px;
+            
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <p>ការគណនាតម្លៃ</p>
+        <input type="number" id="value1" placeholder="Enter number"><br><br>
+        <input type="number" id="value2" placeholder="Enter number"><br><br>
+        <div>
+            <div id="result"> </div><br><br>
+            <button onclick="calculate('+')" class="btn"> + </button>
+            <button onclick="calculate('-')" class="btn"> - </button>
+            <button onclick="calculate('*')" class="btn"> * </button>
+            <button onclick="calculate('%')" class="btn"> % </button>
+        </div>
+    </div>
+    <script>
+        function calculate(operator){
+            const v1 = Number(document.getElementById("value1").value);
+            const v2 = Number(document.getElementById("value2").value);
+            let total;
+
+            if (operator === '+') total = v1+v2;
+            if (operator === '-') total = v1-v2;
+            if (operator === '*') total = v1*v2;
+            if (operator === '%') total = v1%v2;
+
+            document.getElementById("result").textContent = total;
+        }
+    </script>
+</body>
+
+</html>
